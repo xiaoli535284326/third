@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>初中单词词根串记 · 卡片B组</title>
+<style>
+:root{
+--bg:#f4f6fb; --card:#fff; --ink:#1a2233; --sub:#6b7488; --line:#e6eaf2;
+--brand:#3563e9; --brand-soft:#eef3ff;
+--root:#7a4fd6; --root-soft:#f2ecff;
+--ok:#16a34a; --ok-soft:#ecfdf3;
+--bad:#dc2626; --bad-soft:#fef2f2;
+--shadow:0 6px 24px rgba(28,43,84,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+background:var(--bg); color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+padding:16px 14px 96px; line-height:1.6;
+}
+.wrap{max-width:560px;margin:0}
+
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.top h1{font-size:18px;font-weight:700;letter-spacing:.5px}
+.top .count{font-size:13px;color:var(--sub)}
+
+.tabs{display:flex;background:#e9edf6;border-radius:12px;padding:4px;margin-bottom:10px}
+.tabs button{flex:1;border:none;background:transparent;padding:9px 0;border-radius:9px;font-size:14px;color:var(--sub);cursor:pointer;font-weight:500}
+.tabs button.active{background:#fff;color:var(--brand);box-shadow:0 2px 6px rgba(28,43,84,.1)}
+.range{display:flex;gap:8px;margin-bottom:14px}
+.range button{flex:1;padding:8px 0;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:13px;color:var(--sub);cursor:pointer}
+.range button.active{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+
+.progress{height:6px;background:#e9edf6;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.progress i{display:block;height:100%;background:var(--brand);border-radius:99px;width:0;transition:width .3s}
+
+.card{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:22px 20px}
+.word-head{text-align:center;margin-bottom:6px}
+.word{font-size:34px;font-weight:800;letter-spacing:.5px}
+.phonetic{font-size:16px;color:var(--sub);margin-top:4px}
+.pos{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:99px;background:var(--brand-soft);color:var(--brand);font-size:13px}
+.zh{font-size:18px;margin-top:12px;text-align:center;font-weight:500}
+
+/* 发音按钮 */
+.sound-btn{
+border:none;background:var(--brand-soft);color:var(--brand);
+width:34px;height:34px;border-radius:999px;cursor:pointer;font-size:16px;
+display:inline-flex;align-items:center;justify-content:center;flex:none;
+}
+.sound-btn:active{opacity:.8}
+.word-head .sound-btn{margin:10px 0 0}
+.sound-btn.wide{width:auto;padding:8px 14px;border-radius:10px;font-size:14px;font-weight:600}
+
+/* 独立信息块 */
+.block{border-radius:14px;padding:14px 16px;margin-top:12px}
+.block .label{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:6px;margin-bottom:8px}
+.block p{font-size:14px}
+.b-origin{background:var(--root-soft)}
+.b-origin .label{color:var(--root);background:#fff}
+.b-evol{background:#f8f9fc;border:1px solid var(--line)}
+.b-evol .label{color:var(--sub);background:#fff}
+.b-chain{background:var(--brand-soft);border-left:3px solid var(--brand);border-radius:0 12px 12px 0}
+.b-chain p{color:var(--brand)}
+
+.group-title{font-size:13px;font-weight:700;color:var(--sub);margin:18px 0 10px;letter-spacing:.5px}
+
+/* 派生词小卡片 */
+.derive{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:#fff}
+.derive-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.derive-w{font-weight:700;font-size:17px}
+.derive-ph{font-size:13px;color:var(--sub)}
+.derive-pos{font-size:12px;color:var(--brand);background:var(--brand-soft);padding:2px 8px;border-radius:6px}
+.derive-mem{font-size:13.5px;color:var(--sub);margin:6px 0}
+.derive-ex{font-size:14px}
+.derive-ex .cn{color:var(--sub)}
+.derive-gram{font-size:12.5px;color:#8a93a8;margin-top:4px}
+.derive-actions{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.practice-link{border:none;background:var(--root-soft);color:var(--root);font-size:13px;font-weight:600;padding:7px 14px;border-radius:9px;cursor:pointer}
+.practice-link:active{opacity:.85}
+
+.reveal{display:block;width:100%;margin:16px auto 0;padding:12px;border:none;border-radius:12px;background:var(--root-soft);color:var(--root);font-size:15px;font-weight:600;cursor:pointer}
+.memo{display:none}
+.memo.open{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* 默写 */
+.quiz{display:none}
+.quiz.active{display:block}
+.quiz-tag{display:inline-block;padding:4px 12px;border-radius:99px;background:var(--brand-soft);color:var(--brand);font-size:12px;margin-bottom:10px}
+.quiz-hint{font-size:17px;font-weight:500;margin-bottom:6px}
+.quiz-mem{font-size:13.5px;color:var(--sub);margin-bottom:12px}
+.answer{width:100%;margin-top:14px;padding:14px 16px;font-size:19px;border:1.5px solid var(--line);border-radius:12px;outline:none;background:#fafbff}
+.answer:focus{border-color:var(--brand);background:#fff}
+.msg{margin-top:12px;font-size:17px;font-weight:700;text-align:center;min-height:24px}
+.msg.ok{color:var(--ok)}
+.msg.bad{color:var(--bad)}
+
+.actions{display:flex;gap:10px;margin-top:18px}
+.actions button{flex:1;padding:12px 0;border:none;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-ghost{background:#eef1f8;color:var(--ink)}
+.btn-warn{background:var(--bad-soft);color:var(--bad)}
+
+.stats{display:flex;justify-content:space-between;margin-top:16px;font-size:13px;color:var(--sub)}
+.stats b{color:var(--ink)}
+
+.done{display:none;text-align:center;padding:30px 10px}
+.done .emoji{font-size:44px}
+.done h3{margin:12px 0 6px;font-size:20px}
+.done p{color:var(--sub);font-size:14px}
+.done button{margin-top:18px;padding:12px 26px;border:none;border-radius:12px;background:var(--brand);color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+<h1>📖 初中单词串记 · 卡片B组</h1>
+<span class="count" id="countLabel"></span>
+</div>
+
+<div class="tabs">
+<button id="tabLearn" class="active">学习模式</button>
+<button id="tabQuiz">默写模式</button>
+</div>
+
+<div class="range" id="rangeBar" style="display:none">
+<button data-range="all" class="active">全部</button>
+<button data-range="main">只主词</button>
+<button data-range="derive">只派生词</button>
+</div>
+
+<div class="progress"><i id="progBar"></i></div>
+
+<div class="card">
+<!-- 学习视图 -->
+<div id="learnView">
+<div class="word-head">
+<div class="word" id="wordEn"></div>
+<div class="phonetic" id="wordPhon"></div>
+<button class="sound-btn" id="mainSoundBtn" aria-label="播放发音">🔊</button>
+<div class="pos" id="wordPos"></div>
+</div>
+<div class="zh" id="wordZh"></div>
+
+<button class="reveal" id="revealBtn">展开词根助记</button>
+<div class="memo" id="memoBox"></div>
+</div>
+
+<!-- 默写视图 -->
+<div class="quiz" id="quizView">
+<span class="quiz-tag" id="quizTag"></span>
+<div class="quiz-hint" id="quizZh"></div>
+<div class="quiz-mem" id="quizMem"></div>
+<button class="sound-btn wide" id="quizSoundBtn">🔊 听发音</button>
+<input class="answer" id="answerInput" placeholder="输入英文单词" autocomplete="off" autocapitalize="off" spellcheck="false">
+<div class="msg" id="msgBox"></div>
+</div>
+
+<div class="actions">
+<button class="btn-ghost" id="prevBtn">上一题</button>
+<button class="btn-primary" id="mainBtn">提交</button>
+<button class="btn-warn" id="skipBtn">跳过</button>
+</div>
+
+<div class="stats">
+<span>✅ 对 <b id="statRight">0</b></span>
+<span>❌ 错 <b id="statWrong">0</b></span>
+<span>📕 错题 <b id="statErr">0</b></span>
+</div>
+</div>
+
+<div class="done" id="doneView">
+<div class="emoji">🎉</div>
+<h3>本组练习完成！</h3>
+<p id="doneStat"></p>
+<button id="restartBtn">再来一遍</button>
+</div>
+
+</div>
+
+<script>
+/* ============ 词库 ============ */
+const wordList = [
+{
+en:"awake", phonetic:"/əˈweɪk/", pos:"adj./v.", zh:"醒着的；唤醒",
+origin:"wake（=醒，古英语原生词）",
+evolution:"a-（状态前缀，表进入该状态）+ wake 醒 → 处于醒的状态，引申唤醒。",
+group:[
+{w:"awake", ph:"/əˈweɪk/", pos:"adj./v.", mem:"a- 状态前缀 + wake 醒 → 醒着、唤醒", ex:"I stay awake till midnight.", cn:"我熬到半夜还没睡。", gram:"主语 I；谓语 stay；表语 awake；till midnight 时间状语。"},
+{w:"wake", ph:"/weɪk/", pos:"v./n.", mem:"本义苏醒，叫醒", ex:"I wake up at six.", cn:"我六点醒来。", gram:"主语 I；谓语 wake up；at six 时间状语。"},
+{w:"waken", ph:"/ˈweɪkən/", pos:"v.", mem:"wake + -en 使动后缀，叫醒（书面）", ex:"Please waken me at 5.", cn:"请五点叫醒我。", gram:"祈使句；谓语 waken；宾语 me；at 5 时间状语。"}
+],
+chain:"wake 醒，awake 醒着的状态，waken 叫醒别人。"
+},
+{
+en:"background", phonetic:"/ˈbækɡraʊnd/", pos:"n.", zh:"背景；出身；底色",
+origin:"back（后面）+ ground（场地）",
+evolution:"back 在后方 + ground 地面场地 → 后方的景象，引申背景、出身。",
+group:[
+{w:"background", ph:"/ˈbækɡraʊnd/", pos:"n.", mem:"back 后面 + ground 场地 → 后方景象", ex:"She has a poor family background.", cn:"她家庭背景不好。", gram:"主语 She；谓语 has；宾语 a poor family background。"},
+{w:"backward", ph:"/ˈbækwəd/", pos:"adj./adv.", mem:"back 后 + -ward 朝向 → 向后", ex:"He stepped backward.", cn:"他向后退。", gram:"主语 He；谓语 stepped；backward 副词状语。"},
+{w:"underground", ph:"/ˈʌndəɡraʊnd/", pos:"adj./adv./n.", mem:"under 在下方 + ground 地面 → 地下", ex:"an underground tunnel", cn:"一条地下隧道", gram:"underground 形容词修饰 tunnel。"}
+],
+chain:"back 是后方，ground 是场地，合起来 background 背景。"
+},
+{
+en:"balloon", phonetic:"/bəˈluːn/", pos:"n./v.", zh:"气球；膨胀",
+origin:"ball（=球），-oon 表膨大",
+evolution:"ball 小球 + -oon 后缀表膨大 → 被吹胀起来的球，气球。",
+group:[
+{w:"balloon", ph:"/bəˈluːn/", pos:"n./v.", mem:"ball 球 + -oon 膨大 → 气球", ex:"The balloon flies high.", cn:"气球飞得很高。", gram:"主语 The balloon；谓语 flies；high 副词状语。"},
+{w:"ball", ph:"/bɔːl/", pos:"n.", mem:"球，球体", ex:"a basketball", cn:"一个篮球", gram:"basketball 名词。"}
+],
+chain:"ball 小球，加上表膨大后缀 -oon，balloon 气球。"
+},
+{
+en:"bamboo", phonetic:"/ˌbæmˈbuː/", pos:"n.", zh:"竹子",
+origin:"外来音译词，无古典拉丁词根",
+evolution:"早期自东南亚传入欧洲的音译词，专指竹类植物。",
+group:[
+{w:"bamboo", ph:"/ˌbæmˈbuː/", pos:"n.", mem:"音译外来词，竹子", ex:"Pandas love bamboo.", cn:"熊猫爱吃竹子。", gram:"主语 Pandas；谓语 love；宾语 bamboo。"},
+{w:"bamboo shoot", ph:"/ˌbæmˈbuː ʃuːt/", pos:"n.", mem:"bamboo 竹 + shoot 嫩芽 → 竹笋", ex:"We eat bamboo shoots in spring.", cn:"我们春天吃竹笋。", gram:"主语 We；谓语 eat；宾语 bamboo shoots；in spring 时间状语。"}
+],
+chain:"bamboo 音译词，竹子；bamboo shoot 竹笋。"
+},
+{
+en:"bar", phonetic:"/bɑː(r)/", pos:"n./v.", zh:"条；栏杆；酒吧；阻拦",
+origin:"原始日耳曼语，本义木条、横杠",
+evolution:"本义木栅栏横条；引申条状物体、隔开的吧台、阻拦。",
+group:[
+{w:"bar", ph:"/bɑː(r)/", pos:"n./v.", mem:"本义横木条，引申栏杆、酒吧", ex:"He sits at the bar.", cn:"他坐在吧台边。", gram:"主语 He；谓语 sits；at the bar 地点状语。"},
+{w:"barrier", ph:"/ˈbæriə(r)/", pos:"n.", mem:"bar 阻拦 + -ier → 障碍物", ex:"a language barrier", cn:"语言障碍", gram:"barrier 名词。"}
+],
+chain:"bar 横杠，用来阻挡，延伸 barrier 障碍。"
+},
+{
+en:"base", phonetic:"/beɪs/", pos:"n./adj./v.", zh:"基础；基地；底部；卑鄙的；以……为基础",
+origin:"basis（=底座，拉丁语 basis）",
+evolution:"拉丁语底座，引申事物根基、基地；形容词义贬义“低下的”。",
+group:[
+{w:"base", ph:"/beɪs/", pos:"n./adj./v.", mem:"根基、底座", ex:"We have a base here.", cn:"我们在这里有基地。", gram:"主语 We；谓语 have；宾语 a base；here 地点状语。"},
+{w:"basic", ph:"/ˈbeɪsɪk/", pos:"adj.", mem:"base + -ic 形容词后缀 → 基础的", ex:"These are basic rules.", cn:"这些是基本规则。", gram:"主语 These；系动词 are；表语 basic rules。"},
+{w:"basement", ph:"/ˈbeɪsmənt/", pos:"n.", mem:"base 底部 + -ment → 地下室", ex:"Store boxes in the basement.", cn:"箱子放在地下室。", gram:"祈使句；谓语 Store；宾语 boxes；in the basement 地点状语。"}
+],
+chain:"base 根基，basic 基础的，basement 在底部的地下室。"
+},
+{
+en:"basic", phonetic:"/ˈbeɪsɪk/", pos:"adj.", zh:"基本的；基础的",
+origin:"base（基础）+ -ic 形容词后缀",
+evolution:"base 根基 + -ic，表“属于基础的”。",
+group:[
+{w:"basic", ph:"/ˈbeɪsɪk/", pos:"adj.", mem:"base + -ic → 基础的", ex:"These are basic rules.", cn:"这些是基本规则。", gram:"主语 These；系动词 are；表语 basic rules。"},
+{w:"base", ph:"/beɪs/", pos:"n.", mem:"根基，基地", ex:"a military base", cn:"军事基地", gram:"base 名词。"},
+{w:"basically", ph:"/ˈbeɪsɪkli/", pos:"adv.", mem:"basic + -ly 副词后缀 → 基本上", ex:"Basically, I agree.", cn:"大体上我同意。", gram:"basically 评注性状语。"}
+],
+chain:"base 根基，basic 基础的，basically 基本上。"
+},
+{
+en:"bell", phonetic:"/bel/", pos:"n./v.", zh:"铃；钟；鸣铃",
+origin:"拟声词，模拟铃铛叮咚声",
+evolution:"模拟铃响声音形成原生词，铃、钟。",
+group:[
+{w:"bell", ph:"/bel/", pos:"n./v.", mem:"拟声词，铃铛声响", ex:"The school bell rings.", cn:"上课铃响了。", gram:"主语 The school bell；谓语 rings。"},
+{w:"doorbell", ph:"/ˈdɔːbel/", pos:"n.", mem:"door 门 + bell 铃 → 门铃", ex:"The doorbell rang.", cn:"门铃响了。", gram:"主语 The doorbell；谓语 rang。"}
+],
+chain:"bell 铃铛，door 门 + bell 就是 doorbell 门铃。"
+},
+{
+en:"below", phonetic:"/bɪˈləʊ/", pos:"prep./adv.", zh:"在……下面；低于",
+origin:"be（表状态）+ low（低）",
+evolution:"be 处在 + low 低处 → 在下方。",
+group:[
+{w:"below", ph:"/bɪˈləʊ/", pos:"prep./adv.", mem:"be 在 + low 低 → 在下方", ex:"Write your name below.", cn:"在下方写下你的名字。", gram:"祈使句；谓语 Write；宾语 your name；below 地点状语。"},
+{w:"low", ph:"/ləʊ/", pos:"adj./adv.", mem:"低的；低地", ex:"fly low", cn:"低空飞行", gram:"low 副词。"},
+{w:"above", ph:"/əˈbʌv/", pos:"prep./adv.", mem:"在上方，below 的反义词", ex:"above the tree", cn:"树上方", gram:"above 介词。"}
+],
+chain:"low 低，below 在低处；above 在上方。"
+},
+{
+en:"beside", phonetic:"/bɪˈsaɪd/", pos:"prep.", zh:"在……旁边",
+origin:"be（在）+ side（边）",
+evolution:"be 处在 + side 侧边 → 在旁边；区分 besides 除此之外。",
+group:[
+{w:"beside", ph:"/bɪˈsaɪd/", pos:"prep.", mem:"be 在 + side 边 → 在一旁", ex:"Sit beside me.", cn:"坐在我旁边。", gram:"祈使句；谓语 Sit；beside me 地点状语。"},
+{w:"side", ph:"/saɪd/", pos:"n.", mem:"边，侧面", ex:"the left side", cn:"左边", gram:"side 名词。"},
+{w:"besides", ph:"/bɪˈsaɪdz/", pos:"prep./adv.", mem:"beside + s，除……之外；此外", ex:"Besides English, he studies math.", cn:"除英语外他还学数学。", gram:"besides 介词引导状语。"}
+],
+chain:"side 侧边，beside 在旁边；besides 除此之外。"
+},
+{
+en:"between", phonetic:"/bɪˈtwiːn/", pos:"prep./adv.", zh:"在两者之间",
+origin:"be（在）+ tween（二）",
+evolution:"be 在 + tween 两个 → 两者中间；对比 among 多者之间。",
+group:[
+{w:"between", ph:"/bɪˈtwiːn/", pos:"prep./adv.", mem:"be 在 + tween 二，两者之间", ex:"between you and me", cn:"你我之间（秘密）", gram:"between 介词。"},
+{w:"twin", ph:"twɪn/", pos:"n.", mem:"tween 同源，两个，双胞胎", ex:"twin sisters", cn:"双胞胎姐妹", gram:"twin 形容词。"},
+{w:"among", ph:"/əˈmʌŋ/", pos:"prep.", mem:"多者之间", ex:"among friends", cn:"在朋友当中", gram:"among 介词。"}
+],
+chain:"tween 表二，between 两者之间；among 三者及以上之间。"
+},
+{
+en:"beyond", phonetic:"/bɪˈjɒnd/", pos:"prep./adv.", zh:"超过；在……较远的一边",
+origin:"be（在）+ yond（远方）",
+evolution:"be 在 + yond 远处 → 在远方之外，超出。",
+group:[
+{w:"beyond", ph:"/bɪˈjɒnd/", pos:"prep./adv.", mem:"be 在 + yond 远方 → 超出", ex:"It’s beyond my ability.", cn:"这超出我的能力。", gram:"主语 It；系动词 is；表语 beyond my ability。"},
+{w:"yonder", ph:"/ˈjɒndə(r)/", pos:"adj./adv.", mem:"在那边，远处", ex:"yonder hill", cn:"那边的小山", gram:"yonder 形容词。"}
+],
+chain:"yond 远方，beyond 去到远方之外，超越。"
+},
+{
+en:"bill", phonetic:"/bɪl/", pos:"n./v.", zh:"账单；法案；纸币；开账单",
+origin:"中古英语，本义书面字条",
+evolution:"原指手写纸条，慢慢分化成账单、法案、钞票。",
+group:[
+{w:"bill", ph:"/bɪl/", pos:"n./v.", mem:"字条演化：账单、法案", ex:"Pay the bill first.", cn:"先买单。", gram:"祈使句；谓语 Pay；宾语 the bill。"},
+{w:"billboard", ph:"/ˈbɪlbɔːd/", pos:"n.", mem:"bill 告示 + board 板 → 广告牌", ex:"a big billboard", cn:"一块大型广告牌", gram:"billboard 名词。"}
+],
+chain:"bill 原本纸条，变成账单、告示，billboard 告示板广告牌。"
+},
+{
+en:"birthday", phonetic:"/ˈbɜːθdeɪ/", pos:"n.", zh:"生日",
+origin:"birth（出生）+ day（日子）",
+evolution:"birth 出生 + day 日子 → 出生那一天。",
+group:[
+{w:"birthday", ph:"/ˈbɜːθdeɪ/", pos:"n.", mem:"birth 出生 + day 日子 → 生日", ex:"Today is my birthday.", cn:"今天是我的生日。", gram:"主语 Today；系动词 is；表语 my birthday。"},
+{w:"birth", ph:"/bɜːθ/", pos:"n.", mem:"出生，诞生", ex:"the birth of a baby", cn:"婴儿的降生", gram:"birth 名词。"},
+{w:"birthplace", ph:"/ˈbɜːθpleɪs/", pos:"n.", mem:"birth + place 地点 → 出生地", ex:"his birthplace", cn:"他的出生地", gram:"birthplace 名词。"}
+],
+chain:"birth 出生，day 日子，birthday 生日；birthplace 出生地。"
+},
+{
+en:"bite", phonetic:"/baɪt/", pos:"v./n.", zh:"咬；咬伤；一口",
+origin:"古英语原生词，啃咬",
+evolution:"原始日耳曼语本义啃咬；不规则变形 bit, bitten。",
+group:[
+{w:"bite", ph:"/baɪt/", pos:"v./n.", mem:"啃咬，不规则变化 bit, bitten", ex:"The dog may bite.", cn:"这条狗可能会咬人。", gram:"主语 The dog；情态 may + bite。"},
+{w:"bit", ph:"/bɪt/", pos:"n./v.", mem:"bite 过去式；名词：一点", ex:"a bit of bread", cn:"一点面包", gram:"bit 名词。"},
+{w:"bitter", ph:"/ˈbɪtə(r)/", pos:"adj.", mem:"被咬到刺痛发苦 → 苦的", ex:"bitter taste", cn:"苦味", gram:"bitter 形容词。"}
+],
+chain:"bite 咬，被咬到的刺痛感引申 bitter 苦涩。"
+},
+{
+en:"bitter", phonetic:"/ˈbɪtə(r)/", pos:"adj.", zh:"苦的；痛苦的；严寒的",
+origin:"bite（咬）引申，被咬刺痛发苦",
+evolution:"来自 bite，被咬之后刺痛难受，引申苦涩、痛苦。",
+group:[
+{w:"bitter", ph:"/ˈbɪtə(r)/", pos:"adj.", mem:"bite 咬带来刺痛 → 苦、痛苦", ex:"The coffee tastes bitter.", cn:"这咖啡很苦。", gram:"主语 The coffee；系动词 tastes；表语 bitter。"},
+{w:"bite", ph:"/baɪt/", pos:"v.", mem:"咬", ex:"Don’t bite.", cn:"不要咬。", gram:"祈使句。"},
+{w:"bitterness", ph:"/ˈbɪtənəs/", pos:"n.", mem:"bitter + -ness 名词后缀 → 苦味、苦楚", ex:"the bitterness of failure", cn:"失败的痛苦", gram:"bitterness 名词。"}
+],
+chain:"bite 咬，痛感转化 bitter 苦涩；bitterness 苦楚。"
+},
+{
+en:"death", phonetic:"/deθ/", pos:"n.", zh:"死亡；逝世",
+origin:"die（死亡）名词变形",
+evolution:"动词 die 死亡，元音变化、词尾变为清辅音 /θ/，构成名词 death。",
+group:[
+{w:"death", ph:"/deθ/", pos:"n.", mem:"die 的名词形式，死亡", ex:"His death made us sad.", cn:"他的离去让我们难过。", gram:"主语 His death；谓语 made；宾语 us；宾补 sad。"},
+{w:"die", ph:"/daɪ/", pos:"v.", mem:"动词：死去", ex:"Plants die without water.", cn:"植物无水就枯死。", gram:"主语 Plants；谓语 die；without water 条件状语。"},
+{w:"dead", ph:"/ded/", pos:"adj.", mem:"死了的", ex:"a dead bird", cn:"一只死鸟", gram:"dead 形容词修饰 bird。"}
+],
+chain:"die 动词死，dead 形容词死去的，death 名词死亡。"
+}
+];
+
+/* ============ 构建练习池：主词 + 派生词 ============ */
+const pool = [];
+wordList.forEach((main, gi) => {
+pool.push({kind:"main", groupIndex:gi, en:main.en, phonetic:main.phonetic, pos:main.pos, zh:main.zh, mem:main.origin, ex:"", cn:"", gram:"", mainWord:main.en});
+main.group.forEach((g, i) => {
+pool.push({kind:"derive", groupIndex:gi, deriveIndex:i, en:g.w, phonetic:g.ph, pos:g.pos, zh:g.mem, mem:g.mem, ex:g.ex, cn:g.cn, gram:g.gram, mainWord:main.en});
+});
+});
+
+/* ============ 发音 ============ */
+function speakWord(text){
+if(!text || !window.speechSynthesis) return;
+speechSynthesis.cancel();
+const ut = new SpeechSynthesisUtterance(text);
+ut.lang = "en-US";
+ut.rate = 0.85;
+speechSynthesis.speak(ut);
+}
+document.addEventListener("click", e => {
+const btn = e.target.closest(".sound-btn");
+if(btn && btn.dataset.say) speakWord(btn.dataset.say);
+});
+
+/* ============ 状态 ============ */
+let idx = 0;
+let right = 0, wrong = 0;
+let errSet = new Set();
+let isLearn = true;
+let range = "all";
+let filtered = pool.slice();
+let checkedThis = false;
+
+const $ = id => document.getElementById(id);
+const learnView = $("learnView"), quizView = $("quizView");
+const wordEn = $("wordEn"), wordPhon = $("wordPhon"), wordPos = $("wordPos"), wordZh = $("wordZh");
+const mainSoundBtn = $("mainSoundBtn"), quizSoundBtn = $("quizSoundBtn");
+const memoBox = $("memoBox"), revealBtn = $("revealBtn");
+const quizTag = $("quizTag"), quizZh = $("quizZh"), quizMem = $("quizMem"), answerInput = $("answerInput"), msgBox = $("msgBox");
+const mainBtn = $("mainBtn"), prevBtn = $("prevBtn"), skipBtn = $("skipBtn");
+const tabLearn = $("tabLearn"), tabQuiz = $("tabQuiz"), rangeBar = $("rangeBar");
+const doneView = $("doneView"), doneStat = $("doneStat");
+
+function applyRange(){
+if(range === "main") filtered = pool.filter(p => p.kind === "main");
+else if(range === "derive") filtered = pool.filter(p => p.kind === "derive");
+else filtered = pool.slice();
+idx = 0;
+}
+
+function current(){ return filtered[idx]; }
+
+function render(){
+const w = current();
+if(!w){ finish(); return; }
+checkedThis = false;
+msgBox.textContent = ""; msgBox.className = "msg";
+answerInput.value = "";
+memoBox.classList.remove("open"); revealBtn.style.display = "block";
+
+if(isLearn){
+const main = wordList[w.groupIndex];
+wordEn.textContent = main.en;
+wordPhon.textContent = main.phonetic;
+wordPos.textContent = main.pos;
+wordZh.textContent = main.zh;
+mainSoundBtn.dataset.say = main.en;
+
+memoBox.innerHTML = `
+<div class="block b-origin">
+<span class="label">🌱 词根源头</span>
+<p>${main.origin}</p>
+</div>
+<div class="block b-evol">
+<span class="label">🔄 音变演变</span>
+<p>${main.evolution}</p>
+</div>
+<div class="group-title">🔗 同组串记（派生词均可点进去练）</div>
+${main.group.map((g,i)=>`
+<div class="derive">
+<div class="derive-head">
+<span class="derive-w">${g.w}</span>
+<span class="derive-ph">${g.ph}</span>
+<span class="derive-pos">${g.pos}</span>
+<button class="sound-btn" data-say="${g.w}">🔊</button>
+</div>
+<div class="derive-mem">${g.mem}</div>
+<div class="derive-ex">${g.ex} <span class="cn">${g.cn}</span></div>
+<div class="derive-gram">📝 ${g.gram}</div>
+<div class="derive-actions">
+<button class="practice-link" data-gi="${w.groupIndex}" data-di="${i}">✍️ 默写这个词</button>
+</div>
+</div>`).join("")}
+<div class="block b-chain">
+<span class="label">💡 串记一句话</span>
+<p>${main.chain}</p>
+</div>`;
+
+memoBox.querySelectorAll(".practice-link").forEach(btn=>{
+btn.onclick = () => practiceDerive(+btn.dataset.gi, +btn.dataset.di);
+});
+}else{
+quizTag.textContent = w.kind === "main" ? `主词 · ${w.mainWord}` : `派生词 · 词根 ${w.mainWord}`;
+quizZh.textContent = w.zh;
+quizMem.textContent = w.mem === w.zh ? "" : w.mem;
+quizSoundBtn.dataset.say = w.en;
+}
+
+$("countLabel").textContent = `${idx+1} / ${filtered.length}`;
+$("progBar").style.width = ((idx+1)/filtered.length*100) + "%";
+updateStats();
+}
+
+function updateStats(){
+$("statRight").textContent = right;
+$("statWrong").textContent = wrong;
+$("statErr").textContent = errSet.size;
+}
+
+function switchMode(learn){
+isLearn = learn;
+tabLearn.classList.toggle("active", learn);
+tabQuiz.classList.toggle("active", !learn);
+rangeBar.style.display = learn ? "none" : "flex";
+learnView.style.display = learn ? "block" : "none";
+quizView.classList.toggle("active", !learn);
+mainBtn.textContent = learn ? "下一题" : "提交";
+if(!learn) setTimeout(()=>answerInput.focus(), 100);
+}
+
+function practiceDerive(gi, di){
+const target = pool.find(p => p.groupIndex === gi && p.deriveIndex === di);
+if(!target) return;
+range = "all";
+document.querySelectorAll(".range button").forEach(b=>b.classList.toggle("active", b.dataset.range==="all"));
+applyRange();
+idx = filtered.indexOf(target);
+switchMode(false);
+render();
+}
+
+function next(){
+if(idx + 1 >= filtered.length){ finish(); return; }
+idx++; render();
+}
+function prev(){
+if(idx === 0) return;
+idx--; render();
+}
+
+function finish(){
+learnView.style.display = "none";
+quizView.classList.remove("active");
+document.querySelector(".card").style.display = "none";
+$("top").style.display = "none";
+document.querySelector(".tabs").style.display = "none";
+rangeBar.style.display = "none";
+document.querySelector(".progress").style.display = "none";
+doneView.style.display = "block";
+doneStat.textContent = `对 ${right} 题 · 错 ${wrong} 题 · 错题 ${errSet.size} 个`;
+}
+
+revealBtn.onclick = () => { memoBox.classList.add("open"); revealBtn.style.display = "none"; };
+
+mainBtn.onclick = () => {
+if(isLearn){ next(); return; }
+const w = current();
+const val = answerInput.value.trim().toLowerCase();
+if(!val || checkedThis) return;
+if(val === w.en.toLowerCase()){
+msgBox.textContent = "✅ 正确"; msgBox.className = "msg ok";
+right++; checkedThis = true; updateStats();
+setTimeout(next, 700);
+}else{
+msgBox.textContent = `❌ 正确答案：${w.en}`; msgBox.className = "msg bad";
+wrong++; errSet.add(w.en); checkedThis = true; updateStats();
+}
+};
+
+skipBtn.onclick = next;
+prevBtn.onclick = prev;
+answerInput.onkeydown = e => { if(e.key === "Enter") mainBtn.click(); };
+tabLearn.onclick = () => switchMode(true);
+tabQuiz.onclick = () => switchMode(false);
+
+document.querySelectorAll(".range button").forEach(b=>{
+b.onclick = () => {
+range = b.dataset.range;
+document.querySelectorAll(".range button").forEach(x=>x.classList.toggle("active", x===b));
+applyRange(); render();
+};
+});
+
+$("restartBtn").onclick = () => {
+idx = 0; right = 0; wrong = 0; errSet.clear();
+doneView.style.display = "none";
+document.querySelector(".card").style.display = "block";
+$("top").style.display = "flex";
+document.querySelector(".tabs").style.display = "flex";
+document.querySelector(".progress").style.display = "block";
+switchMode(true);
+render();
+};
+
+applyRange();
+render();
+</script>
+</body>
+</html>
